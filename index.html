@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار شامل - منهج الدراسات الإسلامية 1447هـ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .option-card { transition: all 0.2s ease-in-out; }
+        .option-card:hover:not(.disabled-option) {
+            background-color: #1e293b;
+            border-color: #10b981;
+        }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-20">
+
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between gap-4 mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold text-slate-100 leading-tight">اختبار الدراسات الإسلامية 1447هـ</h1>
+                        <p class="text-xs text-slate-400">العقيدة • القيم الإسلامية • أخلاقيات المهنة</p>
+                    </div>
+                </div>
+                <div class="text-left shrink-0">
+                    <span id="progress-text" class="text-xs sm:text-sm font-bold text-emerald-400">0 / 20</span>
+                    <span class="block text-[11px] text-slate-400">تم الحل</span>
+                </div>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
+
+        <section class="bg-gradient-to-br from-slate-900 to-slate-800/80 border border-slate-700/60 rounded-2xl p-6 shadow-xl">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">الاختبار المبسّط والشامل للمنهج</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                يتكون هذا الاختبار من <span class="text-emerald-400 font-bold">20 سؤالاً</span> موزعة على ثلاثة أقسام تغطي كامل المنهج. يمكنك الحل بالترتيب الذي تريده، ثم الضغط على زر التصحيح في الأسفل لمعرفة درجتك الفورية من <span class="text-emerald-400 font-bold">16</span> في الأسئلة الموضوعية ومقارنة إجاباتك المقالية بالإجابات النموذجية.
+            </p>
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-slate-900/70 border border-slate-700/50 rounded-xl p-3">
+                    <div class="text-lg sm:text-xl font-bold text-emerald-400">10</div>
+                    <div class="text-xs text-slate-400 mt-0.5">اختيار من متعدد</div>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-700/50 rounded-xl p-3">
+                    <div class="text-lg sm:text-xl font-bold text-teal-400">6</div>
+                    <div class="text-xs text-slate-400 mt-0.5">صح أو خطأ</div>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-700/50 rounded-xl p-3">
+                    <div class="text-lg sm:text-xl font-bold text-cyan-400">4</div>
+                    <div class="text-xs text-slate-400 mt-0.5">مقالي مبسّط</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result-banner" class="hidden fade-in bg-slate-900 border-2 border-emerald-500/40 rounded-2xl p-6 shadow-2xl text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-400 mb-3 border border-emerald-500/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-1">تم تصحيح الاختبار!</h3>
+            <p class="text-slate-400 text-sm mb-4">درجتك في الأسئلة الموضوعية (الاختيار من متعدد + صح أو خطأ):</p>
+            <div class="flex items-baseline justify-center gap-2 mb-3">
+                <span id="score-value" class="text-5xl font-extrabold text-emerald-400">0</span>
+                <span class="text-2xl font-bold text-slate-500">/ 16</span>
+            </div>
+            <div id="score-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-4 bg-slate-800 text-slate-200">
+                نسبة الإجابة الصحيحة: 0%
+            </div>
+            <p id="score-message" class="text-sm text-slate-300 max-w-lg mx-auto">
+                راجع الأسئلة بالأسفل للاطلاع على الإجابات الصحيحة، كما تم إظهار الإجابات النموذجية للأسئلة المقالية الأربعة للمقارنة الذاتية.
+            </p>
+        </section>
+
+        <section id="section-mcq" class="space-y-4">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-sm border border-emerald-500/20">القسم الأول</span>
+                <h2 class="text-lg sm:text-xl font-bold text-white">أسئلة الاختيار من متعدد (10 أسئلة)</h2>
+            </div>
+            <div id="mcq-container" class="space-y-4"></div>
+        </section>
+
+        <section id="section-tf" class="space-y-4">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <span class="px-3 py-1 rounded-lg bg-teal-500/15 text-teal-400 font-bold text-sm border border-teal-500/20">القسم الثاني</span>
+                <h2 class="text-lg sm:text-xl font-bold text-white">أسئلة الصح والخطأ (6 أسئلة)</h2>
+            </div>
+            <div id="tf-container" class="space-y-4"></div>
+        </section>
+
+        <section id="section-essay" class="space-y-4">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-sm border border-cyan-500/20">القسم الثالث</span>
+                <h2 class="text-lg sm:text-xl font-bold text-white">أسئلة مقالية مبسّطة (4 أسئلة)</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400">
+                اكتب إجابتك في الخانة المخصصة لكل سؤال، وعند الضغط على زر التصحيح ستظهر الإجابة النموذجية لتقارن إجابتك بها.
+            </p>
+            <div id="essay-container" class="space-y-4"></div>
+        </section>
+
+        <section class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button id="submit-btn" onclick="gradeQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-base shadow-lg shadow-emerald-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                تصحيح الاختبار وإظهار النتيجة
+            </button>
+
+            <button id="reset-btn" onclick="resetQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-base transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                إعادة الاختبار
+            </button>
+        </section>
+
+    </main>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-800 border border-slate-600 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2">
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        const mcqQuestions = [
+            { id: 1, question: "معنى العقيدة لغةً مأخوذة من العقد، وهو:", options: ["التفكر", "الشد والربط", "التسليم", "اليقين"], correct: 1 },
+            { id: 2, question: "من الأدلة الحسية على وجود الله كما ورد في الملف:", options: ["استجابة الدعاء والمعجزات", "الفطرة فقط", "الكتب السماوية", "نظام الكون فقط"], correct: 0 },
+            { id: 3, question: "المشركون يقرّون بتوحيد الربوبية، لكن إشراكهم وقع في:", options: ["معرفة الخالق", "توحيد الألوهية", "الإيمان بالبعث", "إثبات المعجزات"], correct: 1 },
+            { id: 4, question: "عدد الملائكة الذين يصلّون في البيت المعمور كل يوم:", options: ["50,000", "60,000", "70,000", "100,000"], correct: 2 },
+            { id: 5, question: "الرسول هو من أرسل:", options: ["بشريعة مستقلة", "ليجدد شريعة من قبله فقط", "لقومه دون وحي", "بلا كتاب"], correct: 0 },
+            { id: 6, question: "كتابة مقادير الخلائق قبل خلق السماوات والأرض بخمسين ألف سنة تعود إلى مرتبة:", options: ["العلم", "الكتابة", "المشيئة", "الخلق"], correct: 1 },
+            { id: 7, question: "من القيم الحضارية في المنهج:", options: ["الصدق", "الحرية والمساواة والاستخلاف", "الأمانة", "الحلم"], correct: 1 },
+            { id: 8, question: "المعيار الذي وصفه الشافعي بأنه «آلة التمييز» هو:", options: ["الشرع", "العقل", "الضمير", "النية"], correct: 1 },
+            { id: 9, question: "الاستخلاف الخاص يختص بـ:", options: ["جميع الناس", "المؤمنين والتمكين في الأرض", "البناء العمراني فقط", "أهل الكتاب"], correct: 1 },
+            { id: 10, question: "النبي الذي ورد في الملف أنه كان يعمل في صناعة الدروع هو:", options: ["آدم", "نوح", "داود", "زكريا"], correct: 2 }
+        ];
+
+        const tfQuestions = [
+            { id: 11, question: "إثبات الأسماء والصفات لله يكون من غير تحريف ولا تمثيل.", correct: true },
+            { id: 12, question: "الكتب السماوية السابقة باقية العمل بأحكامها ولا ينسخها القرآن الكريم.", correct: false },
+            { id: 13, question: "الإيمان بالقدر يعطي الإنسان حجةً لترك الواجبات أو فعل المعاصي.", correct: false },
+            { id: 14, question: "الميل القلبي إلى إحدى الزوجات يُعدّ من عدم العدل الواجب.", correct: false },
+            { id: 15, question: "التسيب في الدوام محرم شرعاً.", correct: true },
+            { id: 16, question: "من صور استغلال الوظيفة: الرشوة، والاختلاس، وقبول الهدايا.", correct: true }
+        ];
+
+        const essayQuestions = [
+            { id: 17, question: "اذكر سببين عقليين فقط يثبتان وجود الله", modelAnswer: "عدم قدرة المخلوقات على إيجاد نفسها، واستحالة وجودها صدفة بسبب النظام البديع." },
+            { id: 18, question: "اذكر اثنين فقط مما يلحق باليوم الآخر", modelAnswer: "فتنة القبر، وعذاب القبر ونعيمه." },
+            { id: 19, question: "ما الفرق المختصر بين الغلو والانحلال؟", modelAnswer: "الغلو مجاوزة الحد في المدح أو الذم، والانحلال الخروج عن ضوابط الدين وقواعد الشريعة." },
+            { id: 20, question: "اذكر اثنين من مصادر القيم، واثنين من الأخلاق المهنية المحمودة", modelAnswer: "مصادر القيم (أي اثنتين مثل: الدين، الأسرة، المؤسسات التعليمية، الأصحاب، وسائل الإعلام)؛ الأخلاق المحمودة (أي اثنتين مثل: الأمانة، العدل، الرقابة الذاتية، القوة، التواضع)." }
+        ];
+
+        const optionLetters = ['أ', 'ب', 'ج', 'د'];
+        const totalQuestions = mcqQuestions.length + tfQuestions.length + essayQuestions.length;
+        let isGraded = false;
+
+        function renderQuiz() {
+            const mcqContainer = document.getElementById('mcq-container');
+            mcqContainer.innerHTML = mcqQuestions.map(q => `
+                <article id="card-q-${q.id}" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-md transition-colors">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="shrink-0 w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-sm flex items-center justify-center">${q.id}</span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-100 leading-relaxed pt-0.5">${q.question}</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${q.options.map((opt, idx) => `
+                            <label id="label-q-${q.id}-opt-${idx}" class="option-card flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70 cursor-pointer select-none">
+                                <input type="radio" name="q${q.id}" value="${idx}" onchange="updateProgress()" class="w-4 h-4 accent-emerald-500 shrink-0 cursor-pointer">
+                                <span class="w-6 h-6 rounded-md bg-slate-900/80 text-slate-300 text-xs font-bold flex items-center justify-center shrink-0">${optionLetters[idx]}</span>
+                                <span class="text-sm sm:text-base text-slate-200">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-q-${q.id}" class="hidden mt-3 text-sm font-medium px-3 py-2 rounded-lg"></div>
+                </article>
+            `).join('');
+
+            const tfContainer = document.getElementById('tf-container');
+            tfContainer.innerHTML = tfQuestions.map(q => `
+                <article id="card-q-${q.id}" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-md transition-colors">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="shrink-0 w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-teal-400 font-bold text-sm flex items-center justify-center">${q.id}</span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-100 leading-relaxed pt-0.5">${q.question}</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label id="label-q-${q.id}-true" class="option-card flex items-center justify-center gap-2 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70 cursor-pointer select-none">
+                            <input type="radio" name="q${q.id}" value="true" onchange="updateProgress()" class="w-4 h-4 accent-teal-500 shrink-0 cursor-pointer">
+                            <span class="text-sm sm:text-base font-bold text-emerald-400">صح</span>
+                        </label>
+                        <label id="label-q-${q.id}-false" class="option-card flex items-center justify-center gap-2 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70 cursor-pointer select-none">
+                            <input type="radio" name="q${q.id}" value="false" onchange="updateProgress()" class="w-4 h-4 accent-teal-500 shrink-0 cursor-pointer">
+                            <span class="text-sm sm:text-base font-bold text-rose-400">خطأ</span>
+                        </label>
+                    </div>
+                    <div id="feedback-q-${q.id}" class="hidden mt-3 text-sm font-medium px-3 py-2 rounded-lg"></div>
+                </article>
+            `).join('');
+
+            const essayContainer = document.getElementById('essay-container');
+            essayContainer.innerHTML = essayQuestions.map(q => `
+                <article id="card-q-${q.id}" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-md">
+                    <div class="flex items-start gap-3 mb-2">
+                        <span class="shrink-0 w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-cyan-400 font-bold text-sm flex items-center justify-center">${q.id}</span>
+                        <div class="pt-0.5">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-100 leading-relaxed">${q.question}</h3>
+                        </div>
+                    </div>
+                    <textarea id="essay-input-${q.id}" oninput="updateProgress()" rows="3" placeholder="اكتب إجابتك هنا للمقارنة الذاتية..." class="w-full mt-2 rounded-xl bg-slate-800/70 border border-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none p-3.5 text-sm sm:text-base text-slate-100 placeholder-slate-500 transition-all resize-y"></textarea>
+                    <div id="model-answer-${q.id}" class="hidden mt-3 p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/30 fade-in">
+                        <div class="flex items-center gap-2 text-cyan-400 font-bold text-sm mb-1.5">الإجابة النموذجية للمقارنة:</div>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">${q.modelAnswer}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function updateProgress() {
+            let answeredCount = 0;
+            mcqQuestions.forEach(q => { if (document.querySelector(`input[name="q${q.id}"]:checked`)) answeredCount++; });
+            tfQuestions.forEach(q => { if (document.querySelector(`input[name="q${q.id}"]:checked`)) answeredCount++; });
+            essayQuestions.forEach(q => { if (document.getElementById(`essay-input-${q.id}`).value.trim().length > 0) answeredCount++; });
+            const percent = Math.round((answeredCount / totalQuestions) * 100);
+            document.getElementById('progress-text').textContent = `${answeredCount} / ${totalQuestions}`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            const totalObjective = mcqQuestions.length + tfQuestions.length;
+
+            mcqQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const card = document.getElementById(`card-q-${q.id}`);
+                const feedback = document.getElementById(`feedback-q-${q.id}`);
+
+                q.options.forEach((_, idx) => {
+                    const lbl = document.getElementById(`label-q-${q.id}-opt-${idx}`);
+                    lbl.querySelector('input').disabled = true;
+                    lbl.classList.add('disabled-option', 'cursor-default', 'bg-slate-800/40', 'border-slate-700/50');
+                    lbl.classList.remove('cursor-pointer', 'border-slate-700/70', 'bg-slate-800/60', 'bg-emerald-500/20', 'border-emerald-500', 'bg-rose-500/20', 'border-rose-500');
+                });
+
+                const correctLabel = document.getElementById(`label-q-${q.id}-opt-${q.correct}`);
+                correctLabel.classList.remove('bg-slate-800/40', 'border-slate-700/50');
+                correctLabel.classList.add('bg-emerald-500/20', 'border-emerald-500');
+                feedback.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'bg-rose-500/15', 'text-rose-300', 'bg-amber-500/15', 'text-amber-300');
+
+                if (selected) {
+                    const val = parseInt(selected.value, 10);
+                    if (val === q.correct) {
+                        score++;
+                        card.className = "bg-slate-900/90 border border-emerald-500/50 rounded-2xl p-5 shadow-md";
+                        feedback.classList.add('bg-emerald-500/15', 'text-emerald-300');
+                        feedback.textContent = "✓ إجابة صحيحة!";
+                    } else {
+                        const wrongLabel = document.getElementById(`label-q-${q.id}-opt-${val}`);
+                        wrongLabel.classList.remove('bg-slate-800/40', 'border-slate-700/50');
+                        wrongLabel.classList.add('bg-rose-500/20', 'border-rose-500');
+                        card.className = "bg-slate-900/90 border border-rose-500/50 rounded-2xl p-5 shadow-md";
+                        feedback.classList.add('bg-rose-500/15', 'text-rose-300');
+                        feedback.textContent = `✕ إجابة خاطئة. الإجابة الصحيحة هي: (${optionLetters[q.correct]}) ${q.options[q.correct]}`;
+                    }
+                } else {
+                    card.className = "bg-slate-900/90 border border-amber-500/50 rounded-2xl p-5 shadow-md";
+                    feedback.classList.add('bg-amber-500/15', 'text-amber-300');
+                    feedback.textContent = `لم تتم الإجابة. الإجابة الصحيحة هي: (${optionLetters[q.correct]}) ${q.options[q.correct]}`;
+                }
+            });
+
+            tfQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const card = document.getElementById(`card-q-${q.id}`);
+                const feedback = document.getElementById(`feedback-q-${q.id}`);
+                const trueLabel = document.getElementById(`label-q-${q.id}-true`);
+                const falseLabel = document.getElementById(`label-q-${q.id}-false`);
+
+                [trueLabel, falseLabel].forEach(lbl => {
+                    lbl.querySelector('input').disabled = true;
+                    lbl.classList.add('disabled-option', 'cursor-default', 'bg-slate-800/40', 'border-slate-700/50');
+                    lbl.classList.remove('cursor-pointer', 'border-slate-700/70', 'bg-slate-800/60', 'bg-emerald-500/20', 'border-emerald-500', 'bg-rose-500/20', 'border-rose-500');
+                });
+
+                const correctLabel = q.correct ? trueLabel : falseLabel;
+                correctLabel.classList.remove('bg-slate-800/40', 'border-slate-700/50');
+                correctLabel.classList.add('bg-emerald-500/20', 'border-emerald-500');
+                feedback.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'bg-rose-500/15', 'text-rose-300', 'bg-amber-500/15', 'text-amber-300');
+
+                if (selected) {
+                    const val = selected.value === 'true';
+                    if (val === q.correct) {
+                        score++;
+                        card.className = "bg-slate-900/90 border border-emerald-500/50 rounded-2xl p-5 shadow-md";
+                        feedback.classList.add('bg-emerald-500/15', 'text-emerald-300');
+                        feedback.textContent = "✓ إجابة صحيحة!";
+                    } else {
+                        const wrongLabel = val ? trueLabel : falseLabel;
+                        wrongLabel.classList.remove('bg-slate-800/40', 'border-slate-700/50');
+                        wrongLabel.classList.add('bg-rose-500/20', 'border-rose-500');
+                        card.className = "bg-slate-900/90 border border-rose-500/50 rounded-2xl p-5 shadow-md";
+                        feedback.classList.add('bg-rose-500/15', 'text-rose-300');
+                        feedback.textContent = `✕ إجابة خاطئة. الإجابة الصحيحة هي: (${q.correct ? 'صح' : 'خطأ'})`;
+                    }
+                } else {
+                    card.className = "bg-slate-900/90 border border-amber-500/50 rounded-2xl p-5 shadow-md";
+                    feedback.classList.add('bg-amber-500/15', 'text-amber-300');
+                    feedback.textContent = `لم تتم الإجابة. الإجابة الصحيحة هي: (${q.correct ? 'صح' : 'خطأ'})`;
+                }
+            });
+
+            essayQuestions.forEach(q => {
+                document.getElementById(`model-answer-${q.id}`).classList.remove('hidden');
+            });
+
+            const percentage = Math.round((score / totalObjective) * 100);
+            document.getElementById('score-value').textContent = score;
+            const badge = document.getElementById('score-badge');
+            badge.textContent = `نسبة الإجابة الصحيحة: ${percentage}%`;
+
+            if (percentage >= 90) {
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-4 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+            } else if (percentage >= 75) {
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-4 bg-teal-500/20 text-teal-300 border border-teal-500/40";
+            } else if (percentage >= 50) {
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-4 bg-amber-500/20 text-amber-300 border border-amber-500/40";
+            } else {
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-4 bg-rose-500/20 text-rose-300 border border-rose-500/40";
+            }
+
+            const resultBanner = document.getElementById('result-banner');
+            resultBanner.classList.remove('hidden');
+            isGraded = true;
+            resultBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('تم تصحيح الاختبار بنجاح');
+        }
+
+        function resetQuiz() {
+            isGraded = false;
+            document.getElementById('result-banner').classList.add('hidden');
+            renderQuiz();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('تمت إعادة تعيين الاختبار');
+        }
+
+        renderQuiz();
+        updateProgress();
+    </script>
+</body>
+</html>
